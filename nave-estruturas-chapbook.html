@@ -1,0 +1,1762 @@
+<tw-storydata name="Nave Alienígena" startnode="1" creator="Twine" creator-version="2.12.0" format="Chapbook" format-version="2.2.0" ifid="64B16EF7-B695-4454-AD3A-732880527457" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* Estilos compartilhados para os Puzzles de Estruturas de Dados (Twine + Chapbook 2) */
+
+.puzzle-box {
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid rgba(90, 169, 255, 0.45);
+    border-radius: 12px;
+    background: rgba(15, 30, 55, 0.25);
+    text-align: center;
+    font-family: inherit;
+}
+
+.puzzle-titulo {
+    font-weight: bold;
+    margin: 14px 0 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: #3a86ff;
+}
+
+.puzzle-subtitulo {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-bottom: 12px;
+}
+
+.puzzle-linha {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 72px;
+    margin: 12px 0 20px;
+}
+
+.puzzle-simbolo,
+.puzzle-slot {
+    width: 62px;
+    height: 62px;
+    border: 2px solid #5aa9ff;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-sizing: border-box;
+    user-select: none;
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.puzzle-simbolo {
+    background: rgba(50, 100, 150, 0.18);
+}
+
+.puzzle-simbolo.interativo {
+    cursor: pointer;
+}
+
+.puzzle-simbolo.interativo:hover {
+    transform: translateY(-2px);
+    background: rgba(90, 169, 255, 0.28);
+}
+
+.puzzle-simbolo.arrastavel {
+    cursor: grab;
+}
+
+.puzzle-simbolo.selecionado {
+    border-color: #00d4ff;
+    background: rgba(0, 212, 255, 0.32);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.45);
+}
+
+.puzzle-slot {
+    border-style: dashed;
+    background: rgba(30, 60, 100, 0.08);
+    cursor: pointer;
+}
+
+.puzzle-slot.ocupado {
+    border-style: solid;
+    background: rgba(50, 100, 150, 0.22);
+}
+
+.puzzle-slot-label {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 2px;
+}
+
+.puzzle-pilha-vertical {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 110px;
+    min-height: 270px;
+    margin: 12px auto;
+    padding: 12px;
+    border: 2px solid #5aa9ff;
+    border-top: 2px dashed rgba(90, 169, 255, 0.5);
+    border-radius: 0 0 12px 12px;
+    background: rgba(30, 60, 100, 0.12);
+}
+
+.puzzle-no-lista {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid #5aa9ff;
+    border-radius: 8px;
+    background: rgba(50, 100, 150, 0.18);
+    overflow: hidden;
+    font-size: 14px;
+}
+
+.puzzle-no-lista .ponteiro {
+    padding: 10px 8px;
+    background: rgba(90, 169, 255, 0.2);
+    font-family: monospace;
+    font-size: 12px;
+    cursor: pointer;
+    min-width: 48px;
+}
+
+.puzzle-no-lista .dado {
+    padding: 10px 14px;
+    font-weight: bold;
+    font-size: 18px;
+    border-left: 1px solid #5aa9ff;
+    border-right: 1px solid #5aa9ff;
+}
+
+.puzzle-matriz-grid {
+    display: inline-grid;
+    grid-template-columns: repeat(4, 58px);
+    gap: 8px;
+    margin: 14px auto;
+    padding: 12px;
+    border: 2px solid rgba(90, 169, 255, 0.5);
+    border-radius: 10px;
+    background: rgba(10, 25, 45, 0.3);
+}
+
+.puzzle-celula {
+    width: 58px;
+    height: 58px;
+    border: 2px solid #5aa9ff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    background: rgba(40, 80, 130, 0.15);
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.puzzle-celula.ativa {
+    background: rgba(0, 212, 255, 0.35);
+    border-color: #00e5ff;
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+}
+
+.puzzle-celula.fixa {
+    cursor: default;
+    border-style: double;
+}
+
+.puzzle-celula small {
+    font-size: 10px;
+    opacity: 0.65;
+    font-weight: normal;
+}
+
+.puzzle-arvore-svg {
+    max-width: 100%;
+    height: auto;
+    margin: 10px auto;
+    display: block;
+}
+
+.puzzle-btn {
+    margin: 6px;
+    padding: 9px 18px;
+    border: 1px solid #5aa9ff;
+    border-radius: 6px;
+    background: rgba(50, 110, 180, 0.25);
+    color: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.puzzle-btn:hover {
+    background: rgba(90, 169, 255, 0.4);
+}
+
+.puzzle-mensagem {
+    min-height: 26px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.puzzle-mensagem.sucesso {
+    color: #2ec4b6;
+}
+
+.puzzle-mensagem.erro {
+    color: #ff6b6b;
+}
+
+@keyframes puzzleAparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.75);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.puzzle-aparecendo {
+    animation: puzzleAparecer 0.55s ease;
+}
+
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">/**
+ * Módulo: Condutor de Fluxo Sequencial
+ * Sala dos Padrões - Etapa 1
+ */
+(function (global) {
+    "use strict";
+
+    const SIMBOLOS_PADRAO = ["▲", "●", "◆", "★", "■", "✦", "⬟", "☾"];
+
+    function embaralhar(lista) {
+        return [...lista].sort(() => Math.random() - 0.5);
+    }
+
+    function montarFilaBasica(opcoes) {
+        const cfg = Object.assign({
+            containerId: "puzzle-fila-basica",
+            nextContainerId: "chapbook-next",
+            tamanho: 4,
+            simbolos: SIMBOLOS_PADRAO
+        }, opcoes || {});
+
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="puzzle-box">
+                <div class="puzzle-titulo">⟡ PULSOS DE ENTRADA NO CONDUTOR</div>
+                <div class="puzzle-subtitulo">O primeiro glifo a ingressar na corrente luminosa deve ser o primeiro a atravessar o portal.</div>
+                <div class="puzzle-linha" id="${cfg.containerId}-senha"></div>
+
+                <div class="puzzle-titulo">◈ GLIFOS FLUTUANTES</div>
+                <div class="puzzle-subtitulo">Arraste ou toque nos glifos para alinhá-los no condutor de travessia.</div>
+                <div class="puzzle-linha" id="${cfg.containerId}-simbolos"></div>
+
+                <div class="puzzle-titulo">⟡ CONDUTOR DE TRAVESSIA</div>
+                <div class="puzzle-linha" id="${cfg.containerId}-fila"></div>
+
+                <p class="puzzle-mensagem" id="${cfg.containerId}-msg"></p>
+                <button type="button" class="puzzle-btn" id="${cfg.containerId}-reset">⧗ Gerar novo pulso</button>
+            </div>
+        `;
+
+        const senhaDiv = document.getElementById(`${cfg.containerId}-senha`);
+        const simbolosDiv = document.getElementById(`${cfg.containerId}-simbolos`);
+        const filaDiv = document.getElementById(`${cfg.containerId}-fila`);
+        const msgEl = document.getElementById(`${cfg.containerId}-msg`);
+        const resetBtn = document.getElementById(`${cfg.containerId}-reset`);
+        const nextEl = document.getElementById(cfg.nextContainerId);
+
+        let senha = [];
+        let arrastado = null;
+
+        function criarSlots() {
+            filaDiv.innerHTML = "";
+            for (let i = 0; i < cfg.tamanho; i++) {
+                const slot = document.createElement("div");
+                slot.className = "puzzle-slot";
+                slot.dataset.posicao = String(i);
+                slot.title = `Câmara ${i + 1}`;
+
+                slot.addEventListener("dragover", (e) => e.preventDefault());
+                slot.addEventListener("drop", (e) => {
+                    e.preventDefault();
+                    if (!arrastado || slot.children.length > 0) return;
+                    moverParaSlot(arrastado, slot);
+                    arrastado = null;
+                });
+
+                slot.addEventListener("click", () => {
+                    if (slot.children.length > 0) {
+                        const item = slot.children[0];
+                        simbolosDiv.appendChild(item);
+                        slot.classList.remove("ocupado");
+                        msgEl.textContent = "";
+                        msgEl.className = "puzzle-mensagem";
+                    }
+                });
+
+                filaDiv.appendChild(slot);
+            }
+        }
+
+        function moverParaSlot(elemento, slot) {
+            slot.appendChild(elemento);
+            slot.classList.add("ocupado");
+            verificarResposta();
+        }
+
+        function iniciar() {
+            senha = embaralhar(cfg.simbolos).slice(0, cfg.tamanho);
+            senhaDiv.innerHTML = "";
+            simbolosDiv.innerHTML = "";
+            msgEl.textContent = "";
+            msgEl.className = "puzzle-mensagem";
+            if (nextEl) nextEl.style.display = "none";
+
+            criarSlots();
+
+            senha.forEach((simbolo, idx) => {
+                const el = document.createElement("div");
+                el.className = "puzzle-simbolo";
+                el.innerHTML = `<span>${simbolo}</span><span class="puzzle-slot-label">${idx + 1}º</span>`;
+                el.dataset.valor = simbolo;
+                senhaDiv.appendChild(el);
+            });
+
+            embaralhar(senha).forEach((simbolo) => {
+                const el = document.createElement("div");
+                el.className = "puzzle-simbolo arrastavel interativo";
+                el.textContent = simbolo;
+                el.dataset.valor = simbolo;
+                el.draggable = true;
+
+                el.addEventListener("dragstart", () => {
+                    arrastado = el;
+                });
+
+                el.addEventListener("click", () => {
+                    if (el.parentElement !== simbolosDiv) return;
+                    const slots = filaDiv.querySelectorAll(".puzzle-slot");
+                    for (const s of slots) {
+                        if (s.children.length === 0) {
+                            moverParaSlot(el, s);
+                            break;
+                        }
+                    }
+                });
+
+                simbolosDiv.appendChild(el);
+            });
+        }
+
+        function verificarResposta() {
+            const slots = filaDiv.querySelectorAll(".puzzle-slot");
+            const resposta = [];
+            slots.forEach((s) => {
+                if (s.children.length > 0) {
+                    resposta.push(s.children[0].dataset.valor);
+                }
+            });
+
+            if (resposta.length === cfg.tamanho) {
+                const correta = resposta.every((val, i) => val === senha[i]);
+                if (correta) {
+                    msgEl.textContent = "✦ Os glifos atravessam o condutor na sequência exata de chegada! O selo interior se abre.";
+                    msgEl.className = "puzzle-mensagem sucesso";
+                    if (nextEl) nextEl.style.display = "block";
+                } else {
+                    msgEl.textContent = "❖ A corrente foi interrompida: um glifo posterior tentou sair antes do que chegou primeiro.";
+                    msgEl.className = "puzzle-mensagem erro";
+                }
+            }
+        }
+
+        resetBtn.addEventListener("click", iniciar);
+        iniciar();
+    }
+
+    global.NavePuzzles = global.NavePuzzles || {};
+    global.NavePuzzles.montarFilaBasica = montarFilaBasica;
+
+    if (document.getElementById("puzzle-fila-basica")) {
+        montarFilaBasica();
+    }
+})(window);
+
+
+/**
+ * Módulo: Câmara de Retenção Temporal
+ * Sala dos Padrões - Etapa 2
+ */
+(function (global) {
+    "use strict";
+
+    const SIMBOLOS_PADRAO = ["▲", "●", "◆", "★", "■", "✦", "⬟", "☾"];
+
+    function embaralhar(lista) {
+        return [...lista].sort(() => Math.random() - 0.5);
+    }
+
+    function montarFilaMemoria(opcoes) {
+        const cfg = Object.assign({
+            containerId: "puzzle-fila-memoria",
+            nextContainerId: "chapbook-next",
+            tamanho: 4,
+            simbolos: SIMBOLOS_PADRAO
+        }, opcoes || {});
+
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="puzzle-box">
+                <div id="${cfg.containerId}-anim-area">
+                    <div class="puzzle-titulo">⟡ PULSOS ENTRANDO NO TÚNEL DE LUZ</div>
+                    <div class="puzzle-linha" id="${cfg.containerId}-animada"></div>
+                    <p class="puzzle-subtitulo" id="${cfg.containerId}-status">Observe os sinais luminosos...</p>
+                    <button type="button" class="puzzle-btn" id="${cfg.containerId}-repetir" style="display:none;">
+                        ⧗ Reproduzir emissão de pulsos
+                    </button>
+                </div>
+
+                <div id="${cfg.containerId}-jogo" style="display:none;">
+                    <div class="puzzle-titulo">◈ GLIFOS EMERGENTES</div>
+                    <div class="puzzle-subtitulo">Posicione os glifos na ordem em que devem atravessar a comporta final.</div>
+                    <div class="puzzle-linha" id="${cfg.containerId}-disponiveis"></div>
+
+                    <div class="puzzle-titulo">⟡ COMPORTA DE TRAVESSIA</div>
+                    <div class="puzzle-linha" id="${cfg.containerId}-slots"></div>
+
+                    <p class="puzzle-mensagem" id="${cfg.containerId}-msg"></p>
+
+                    <button type="button" class="puzzle-btn" id="${cfg.containerId}-limpar">◁ Recolher glifos</button>
+                    <button type="button" class="puzzle-btn" id="${cfg.containerId}-nova">⧗ Novo ciclo de luz</button>
+                </div>
+            </div>
+        `;
+
+        const filaAnimada = document.getElementById(`${cfg.containerId}-animada`);
+        const statusEl = document.getElementById(`${cfg.containerId}-status`);
+        const repetirBtn = document.getElementById(`${cfg.containerId}-repetir`);
+        const jogoDiv = document.getElementById(`${cfg.containerId}-jogo`);
+        const disponiveisDiv = document.getElementById(`${cfg.containerId}-disponiveis`);
+        const slotsDiv = document.getElementById(`${cfg.containerId}-slots`);
+        const msgEl = document.getElementById(`${cfg.containerId}-msg`);
+        const limparBtn = document.getElementById(`${cfg.containerId}-limpar`);
+        const novaBtn = document.getElementById(`${cfg.containerId}-nova`);
+        const nextEl = document.getElementById(cfg.nextContainerId);
+
+        let senha = [];
+        let arrastando = null;
+        let animando = false;
+        let animacaoTerminou = false;
+
+        function criarSlots() {
+            slotsDiv.innerHTML = "";
+            for (let i = 0; i < cfg.tamanho; i++) {
+                const espaco = document.createElement("div");
+                espaco.className = "puzzle-slot";
+                espaco.dataset.posicao = String(i);
+
+                espaco.addEventListener("dragover", (e) => e.preventDefault());
+                espaco.addEventListener("drop", (e) => {
+                    e.preventDefault();
+                    if (!animacaoTerminou || !arrastando || espaco.children.length > 0) return;
+                    espaco.appendChild(arrastando);
+                    espaco.classList.add("ocupado");
+                    arrastando = null;
+                    verificarFila();
+                });
+
+                espaco.addEventListener("click", () => {
+                    if (espaco.children.length > 0) {
+                        disponiveisDiv.appendChild(espaco.children[0]);
+                        espaco.classList.remove("ocupado");
+                        msgEl.textContent = "";
+                        msgEl.className = "puzzle-mensagem";
+                    }
+                });
+
+                slotsDiv.appendChild(espaco);
+            }
+        }
+
+        function animarSenha() {
+            if (animando) return;
+            animando = true;
+            animacaoTerminou = false;
+            jogoDiv.style.display = "none";
+            repetirBtn.style.display = "none";
+            filaAnimada.innerHTML = "";
+            statusEl.textContent = "Acompanhe a ordem em que cada sinal mergulha no túnel...";
+
+            senha.forEach((simbolo, indice) => {
+                setTimeout(() => {
+                    const el = document.createElement("div");
+                    el.className = "puzzle-simbolo puzzle-aparecendo";
+                    el.innerHTML = `<span>${simbolo}</span><span class="puzzle-slot-label">${indice + 1}º</span>`;
+                    filaAnimada.appendChild(el);
+
+                    setTimeout(() => {
+                        el.remove();
+                    }, 700);
+
+                    if (indice === senha.length - 1) {
+                        setTimeout(() => {
+                            animando = false;
+                            animacaoTerminou = true;
+                            filaAnimada.innerHTML = "";
+                            statusEl.textContent = "Todos os sinais mergulharam no túnel.";
+                            repetirBtn.style.display = "inline-block";
+                            prepararJogador();
+                        }, 800);
+                    }
+                }, indice * 950);
+            });
+        }
+
+        function prepararJogador() {
+            jogoDiv.style.display = "block";
+            if (disponiveisDiv.children.length === 0 && slotsDiv.querySelectorAll(".ocupado").length === 0) {
+                embaralhar(senha).forEach((simbolo) => {
+                    const el = document.createElement("div");
+                    el.className = "puzzle-simbolo arrastavel interativo";
+                    el.textContent = simbolo;
+                    el.dataset.valor = simbolo;
+                    el.draggable = true;
+
+                    el.addEventListener("dragstart", () => {
+                        arrastando = el;
+                    });
+
+                    el.addEventListener("click", () => {
+                        if (el.parentElement !== disponiveisDiv) return;
+                        const slots = slotsDiv.querySelectorAll(".puzzle-slot");
+                        for (const s of slots) {
+                            if (s.children.length === 0) {
+                                s.appendChild(el);
+                                s.classList.add("ocupado");
+                                verificarFila();
+                                break;
+                            }
+                        }
+                    });
+
+                    disponiveisDiv.appendChild(el);
+                });
+            }
+        }
+
+        function verificarFila() {
+            const slots = slotsDiv.querySelectorAll(".puzzle-slot");
+            const resposta = [];
+            slots.forEach((s) => {
+                if (s.children.length > 0) {
+                    resposta.push(s.children[0].dataset.valor);
+                }
+            });
+
+            if (resposta.length < cfg.tamanho) {
+                msgEl.textContent = "Preencha as quatro câmaras da comporta.";
+                msgEl.className = "puzzle-mensagem";
+                if (nextEl) nextEl.style.display = "none";
+                return;
+            }
+
+            const correta = resposta.every((val, i) => val === senha[i]);
+            if (correta) {
+                msgEl.textContent = "✦ Fluxo luminoso restaurado! Os sinais emergiram exatamente na ordem em que entraram.";
+                msgEl.className = "puzzle-mensagem sucesso";
+                if (nextEl) nextEl.style.display = "block";
+            } else {
+                msgEl.textContent = "❖ A passagem rejeitou a sequência. Lembre-se: nenhum pulso pode ultrapassar o que entrou antes dele.";
+                msgEl.className = "puzzle-mensagem erro";
+                if (nextEl) nextEl.style.display = "none";
+            }
+        }
+
+        function iniciarDesafio() {
+            senha = embaralhar(cfg.simbolos).slice(0, cfg.tamanho);
+            disponiveisDiv.innerHTML = "";
+            msgEl.textContent = "";
+            msgEl.className = "puzzle-mensagem";
+            if (nextEl) nextEl.style.display = "none";
+            criarSlots();
+            animarSenha();
+        }
+
+        repetirBtn.addEventListener("click", () => {
+            if (!animando) animarSenha();
+        });
+
+        limparBtn.addEventListener("click", () => {
+            slotsDiv.querySelectorAll(".puzzle-slot").forEach((s) => {
+                if (s.children[0]) disponiveisDiv.appendChild(s.children[0]);
+                s.classList.remove("ocupado");
+            });
+            msgEl.textContent = "";
+            msgEl.className = "puzzle-mensagem";
+        });
+
+        novaBtn.addEventListener("click", iniciarDesafio);
+        iniciarDesafio();
+    }
+
+    global.NavePuzzles = global.NavePuzzles || {};
+    global.NavePuzzles.montarFilaMemoria = montarFilaMemoria;
+
+    if (document.getElementById("puzzle-fila-memoria")) {
+        montarFilaMemoria();
+    }
+})(window);
+
+
+/**
+ * Módulo: Coluna de Ressonância Harmônica
+ * Sala da Harmonia
+ */
+(function (global) {
+    "use strict";
+
+    const NOTAS = [
+        { simbolo: "♪ α", cor: "#4cc9f0", freq: 261.63 },
+        { simbolo: "♫ β", cor: "#4895ef", freq: 329.63 },
+        { simbolo: "♬ γ", cor: "#560bad", freq: 392.00 },
+        { simbolo: "♩ δ", cor: "#f72585", freq: 523.25 },
+        { simbolo: "♭ ε", cor: "#7209b7", freq: 440.00 },
+        { simbolo: "♯ ζ", cor: "#3a0ca3", freq: 349.23 }
+    ];
+
+    function embaralhar(lista) {
+        return [...lista].sort(() => Math.random() - 0.5);
+    }
+
+    function tocarNota(freq) {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const osc = new OscillatorNode(ctx, { type: "sine", frequency: freq });
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.12, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.35);
+        } catch (_) {
+            // Áudio opcional caso bloqueado pelo navegador
+        }
+    }
+
+    function montarPilhaHarmonia(opcoes) {
+        const cfg = Object.assign({
+            containerId: "puzzle-pilha-harmonia",
+            nextContainerId: "chapbook-next",
+            tamanho: 4
+        }, opcoes || {});
+
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="puzzle-box">
+                <div class="puzzle-titulo">⟡ COLUNA DE ANÉIS SONOROS</div>
+                <div class="puzzle-subtitulo">
+                    Os anéis de som depositaram-se um sobre o outro dentro do cilindro de cristal.
+                    Para dissipar o selo acústico, liberte sempre o anel que repousa na <strong>coroa superior</strong> antes de alcançar as camadas mais profundas.
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center; gap:20px; margin:16px 0;">
+                    <div>
+                        <div class="puzzle-titulo">▽ COROA DA COLUNA</div>
+                        <div class="puzzle-pilha-vertical" id="${cfg.containerId}-pilha"></div>
+                        <div class="puzzle-subtitulo">△ PEDESTAL PROFUNDO</div>
+                    </div>
+
+                    <div style="flex:1; min-width:260px;">
+                        <div class="puzzle-titulo">◈ TOQUE NO ECO A LIBERTAR</div>
+                        <div class="puzzle-linha" id="${cfg.containerId}-opcoes"></div>
+
+                        <div class="puzzle-titulo">⟡ ECOS LIBERTADOS</div>
+                        <div class="puzzle-linha" id="${cfg.containerId}-saida"></div>
+                    </div>
+                </div>
+
+                <p class="puzzle-mensagem" id="${cfg.containerId}-msg"></p>
+                <button type="button" class="puzzle-btn" id="${cfg.containerId}-reset">⧗ Nova emissão harmônica</button>
+            </div>
+        `;
+
+        const pilhaDiv = document.getElementById(`${cfg.containerId}-pilha`);
+        const opcoesDiv = document.getElementById(`${cfg.containerId}-opcoes`);
+        const saidaDiv = document.getElementById(`${cfg.containerId}-saida`);
+        const msgEl = document.getElementById(`${cfg.containerId}-msg`);
+        const resetBtn = document.getElementById(`${cfg.containerId}-reset`);
+        const nextEl = document.getElementById(cfg.nextContainerId);
+
+        let entradaCamadas = [];
+        let esperadaSaida = [];
+        let libertados = [];
+
+        function renderizarPilhaVisual() {
+            pilhaDiv.innerHTML = "";
+            const restantes = entradaCamadas.slice(0, entradaCamadas.length - libertados.length);
+            restantes.forEach((nota, idx) => {
+                const el = document.createElement("div");
+                el.className = "puzzle-simbolo puzzle-aparecendo";
+                el.style.width = "88px";
+                el.style.height = "52px";
+                el.style.fontSize = "20px";
+                if (idx === restantes.length - 1) {
+                    el.classList.add("selecionado");
+                    el.title = "Anel na coroa superior";
+                }
+                el.innerHTML = `<span>${nota.simbolo}</span><span class="puzzle-slot-label">Camada ${idx + 1}</span>`;
+                pilhaDiv.appendChild(el);
+            });
+        }
+
+        function renderizarSaida() {
+            saidaDiv.innerHTML = "";
+            for (let i = 0; i < cfg.tamanho; i++) {
+                const slot = document.createElement("div");
+                slot.className = "puzzle-slot";
+                if (libertados[i]) {
+                    slot.classList.add("ocupado");
+                    slot.style.fontSize = "18px";
+                    slot.innerHTML = `<span>${libertados[i].simbolo}</span><span class="puzzle-slot-label">${i + 1}º Eco</span>`;
+                }
+                saidaDiv.appendChild(slot);
+            }
+        }
+
+        function iniciar() {
+            entradaCamadas = embaralhar(NOTAS).slice(0, cfg.tamanho);
+            esperadaSaida = [...entradaCamadas].reverse();
+            libertados = [];
+            msgEl.textContent = "";
+            msgEl.className = "puzzle-mensagem";
+            if (nextEl) nextEl.style.display = "none";
+
+            renderizarPilhaVisual();
+            renderizarSaida();
+
+            opcoesDiv.innerHTML = "";
+            embaralhar(entradaCamadas).forEach((nota) => {
+                const btn = document.createElement("div");
+                btn.className = "puzzle-simbolo interativo";
+                btn.style.width = "76px";
+                btn.style.fontSize = "20px";
+                btn.textContent = nota.simbolo;
+
+                btn.addEventListener("click", () => {
+                    if (btn.style.opacity === "0.35") return;
+                    tocarNota(nota.freq);
+
+                    const proximoIndice = libertados.length;
+                    const notaTopoEsperada = esperadaSaida[proximoIndice];
+
+                    if (nota.simbolo === notaTopoEsperada.simbolo) {
+                        libertados.push(nota);
+                        btn.style.opacity = "0.35";
+                        btn.style.cursor = "default";
+                        renderizarPilhaVisual();
+                        renderizarSaida();
+
+                        if (libertados.length === cfg.tamanho) {
+                            msgEl.textContent = "✦ Ressonância cristalina atingida! Todas as camadas acústicas foram libertadas do topo até a base.";
+                            msgEl.className = "puzzle-mensagem sucesso";
+                            if (nextEl) nextEl.style.display = "block";
+                        } else {
+                            msgEl.textContent = `⟡ Anel ${nota.simbolo} liberto! O anel imediatamente abaixo agora está livre na coroa.`;
+                            msgEl.className = "puzzle-mensagem";
+                        }
+                    } else {
+                        msgEl.textContent = `❖ O anel ${nota.simbolo} ainda está bloqueado por camadas superiores! Liberte primeiro o anel do topo.`;
+                        msgEl.className = "puzzle-mensagem erro";
+                    }
+                });
+
+                opcoesDiv.appendChild(btn);
+            });
+        }
+
+        resetBtn.addEventListener("click", iniciar);
+        iniciar();
+    }
+
+    global.NavePuzzles = global.NavePuzzles || {};
+    global.NavePuzzles.montarPilhaHarmonia = montarPilhaHarmonia;
+
+    if (document.getElementById("puzzle-pilha-harmonia")) {
+        montarPilhaHarmonia();
+    }
+})(window);
+
+
+/**
+ * Módulo: Cadeia de Relés de Cristal (Elos Bidirecionais)
+ * Sala do Código
+ */
+(function (global) {
+    "use strict";
+
+    function montarListaDuplaCodigo(opcoes) {
+        const cfg = Object.assign({
+            containerId: "puzzle-lista-dupla",
+            nextContainerId: "chapbook-next"
+        }, opcoes || {});
+
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        // 3 cristais que devem se conectar nos dois sentidos: ∅ ◁ α ⇌ β ⇌ γ ▷ ∅
+        const nosBase = [
+            { id: "α", rotulo: "◈ CRISTAL α", antCorreto: "∅", proxCorreto: "β" },
+            { id: "β", rotulo: "◈ CRISTAL β", antCorreto: "α", proxCorreto: "γ" },
+            { id: "γ", rotulo: "◈ CRISTAL γ", antCorreto: "β", proxCorreto: "∅" }
+        ];
+
+        const opcoesFeixe = ["∅", "α", "β", "γ"];
+        let estado = [];
+
+        container.innerHTML = `
+            <div class="puzzle-box">
+                <div class="puzzle-titulo">⟡ CADEIA DE CRISTAIS INTERLIGADOS (α ⇌ β ⇌ γ)</div>
+                <div class="puzzle-subtitulo">
+                    Toque nos emissores laterais <code>◁ origem</code> e <code>destino ▷</code> de cada cristal para religar os feixes de luz nos dois sentidos.
+                    As extremidades que dão para o vazio devem exibir o símbolo <code>∅</code>.
+                </div>
+                <div id="${cfg.containerId}-lista" style="display:flex; flex-direction:column; align-items:center; gap:14px; margin:20px 0;"></div>
+                <p class="puzzle-mensagem" id="${cfg.containerId}-msg"></p>
+                <button type="button" class="puzzle-btn" id="${cfg.containerId}-reset">⧗ Redefinir emissores</button>
+            </div>
+        `;
+
+        const listaDiv = document.getElementById(`${cfg.containerId}-lista`);
+        const msgEl = document.getElementById(`${cfg.containerId}-msg`);
+        const resetBtn = document.getElementById(`${cfg.containerId}-reset`);
+        const nextEl = document.getElementById(cfg.nextContainerId);
+
+        function proximoValor(atual) {
+            const idx = opcoesFeixe.indexOf(atual);
+            return opcoesFeixe[(idx + 1) % opcoesFeixe.length];
+        }
+
+        function renderizar() {
+            listaDiv.innerHTML = "";
+            estado.forEach((no, idx) => {
+                const linha = document.createElement("div");
+                linha.className = "puzzle-no-lista";
+
+                const btnAnt = document.createElement("div");
+                btnAnt.className = "ponteiro";
+                btnAnt.title = "Toque para alinhar o feixe anterior";
+                btnAnt.innerHTML = `<div style="font-size:10px;opacity:0.7;">◁ elo ant.</div><strong>${no.ant}</strong>`;
+                btnAnt.addEventListener("click", () => {
+                    no.ant = proximoValor(no.ant);
+                    renderizar();
+                    verificar();
+                });
+
+                const dado = document.createElement("div");
+                dado.className = "dado";
+                dado.textContent = no.rotulo;
+
+                const btnProx = document.createElement("div");
+                btnProx.className = "ponteiro";
+                btnProx.title = "Toque para alinhar o feixe seguinte";
+                btnProx.innerHTML = `<div style="font-size:10px;opacity:0.7;">elo seg. ▷</div><strong>${no.prox}</strong>`;
+                btnProx.addEventListener("click", () => {
+                    no.prox = proximoValor(no.prox);
+                    renderizar();
+                    verificar();
+                });
+
+                linha.appendChild(btnAnt);
+                linha.appendChild(dado);
+                linha.appendChild(btnProx);
+                listaDiv.appendChild(linha);
+
+                if (idx < estado.length - 1) {
+                    const seta = document.createElement("div");
+                    seta.style.fontSize = "18px";
+                    seta.style.opacity = "0.7";
+                    seta.textContent = "⇅";
+                    listaDiv.appendChild(seta);
+                }
+            });
+        }
+
+        function verificar() {
+            const tudoCorreto = estado.every((no) => no.ant === no.antCorreto && no.prox === no.proxCorreto);
+            if (tudoCorreto) {
+                msgEl.textContent = "✦ Corrente luminosa restaurada! A energia circula livremente nos dois sentidos entre α, β e γ.";
+                msgEl.className = "puzzle-mensagem sucesso";
+                if (nextEl) nextEl.style.display = "block";
+            } else {
+                const corretos = estado.reduce((acc, no) => acc + (no.ant === no.antCorreto ? 1 : 0) + (no.prox === no.proxCorreto ? 1 : 0), 0);
+                msgEl.textContent = `Feixes alinhados: ${corretos} de 6.`;
+                msgEl.className = "puzzle-mensagem";
+                if (nextEl) nextEl.style.display = "none";
+            }
+        }
+
+        function iniciar() {
+            estado = [
+                { ...nosBase[0], ant: "β", prox: "∅" },
+                { ...nosBase[1], ant: "∅", prox: "α" },
+                { ...nosBase[2], ant: "γ", prox: "β" }
+            ];
+            msgEl.textContent = "Toque nos conectores laterais de cada cristal para direcionar os feixes.";
+            msgEl.className = "puzzle-mensagem";
+            if (nextEl) nextEl.style.display = "none";
+            renderizar();
+        }
+
+        resetBtn.addEventListener("click", iniciar);
+        iniciar();
+    }
+
+    global.NavePuzzles = global.NavePuzzles || {};
+    global.NavePuzzles.montarListaDuplaCodigo = montarListaDuplaCodigo;
+
+    if (document.getElementById("puzzle-lista-dupla")) {
+        montarListaDuplaCodigo();
+    }
+})(window);
+
+
+/**
+ * Módulo: Espelho de Obsidiana (Reflexo Diagonal)
+ * Sala dos Reflexos
+ */
+(function (global) {
+    "use strict";
+
+    const ROTULOS = ["I", "II", "III", "IV"];
+
+    function montarMatrizReflexos(opcoes) {
+        const cfg = Object.assign({
+            containerId: "puzzle-matriz-reflexos",
+            nextContainerId: "chapbook-next"
+        }, opcoes || {});
+
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="puzzle-box">
+                <div class="puzzle-titulo">⟡ MOSAICO DO PISO ESPELHADO</div>
+                <div class="puzzle-subtitulo">
+                    Os cristais centrais (<strong>◈</strong>) formam o eixo do espelho no chão da sala. As estrelas acesas (<strong>✦</strong>) na metade superior estão fixas.
+                    Toque nos ladrilhos da metade inferior para reproduzir o reflexo exato de cada estrela do outro lado do eixo.
+                </div>
+                <div class="puzzle-matriz-grid" id="${cfg.containerId}-grid"></div>
+                <p class="puzzle-mensagem" id="${cfg.containerId}-msg"></p>
+                <button type="button" class="puzzle-btn" id="${cfg.containerId}-reset">⧗ Nova constelação no piso</button>
+            </div>
+        `;
+
+        const gridEl = document.getElementById(`${cfg.containerId}-grid`);
+        const msgEl = document.getElementById(`${cfg.containerId}-msg`);
+        const resetBtn = document.getElementById(`${cfg.containerId}-reset`);
+        const nextEl = document.getElementById(cfg.nextContainerId);
+
+        let malha = [];
+
+        function gerarPadraoSuperior() {
+            malha = Array.from({ length: 4 }, () => [0, 0, 0, 0]);
+            for (let d = 0; d < 4; d++) {
+                malha[d][d] = 1;
+            }
+            const paresSuperiores = [];
+            for (let i = 0; i < 4; i++) {
+                for (let j = i + 1; j < 4; j++) {
+                    paresSuperiores.push([i, j]);
+                }
+            }
+            paresSuperiores.sort(() => Math.random() - 0.5);
+            paresSuperiores.slice(0, 3).forEach(([i, j]) => {
+                malha[i][j] = 1;
+            });
+        }
+
+        function renderizar() {
+            gridEl.innerHTML = "";
+            for (let i = 0; i < 4; i++) {
+                for (let j = 0; j < 4; j++) {
+                    const cel = document.createElement("div");
+                    const fixa = i <= j;
+                    cel.className = "puzzle-celula" + (malha[i][j] ? " ativa" : "") + (fixa ? " fixa" : "");
+                    const icone = i === j ? "◈" : (malha[i][j] ? "✦" : "·");
+                    cel.innerHTML = `<span>${icone}</span><small>${ROTULOS[i]}·${ROTULOS[j]}</small>`;
+
+                    if (!fixa) {
+                        cel.title = `Toque para refletir o ladrilho ${ROTULOS[j]}·${ROTULOS[i]}`;
+                        cel.addEventListener("click", () => {
+                            malha[i][j] = malha[i][j] ? 0 : 1;
+                            renderizar();
+                            verificarSimetria();
+                        });
+                    } else {
+                        cel.title = i === j ? `Eixo do espelho (${ROTULOS[i]}·${ROTULOS[j]})` : `Estrela fixa (${ROTULOS[i]}·${ROTULOS[j]})`;
+                    }
+
+                    gridEl.appendChild(cel);
+                }
+            }
+        }
+
+        function verificarSimetria() {
+            let simetrica = true;
+            for (let i = 0; i < 4; i++) {
+                for (let j = i + 1; j < 4; j++) {
+                    if (malha[i][j] !== malha[j][i]) {
+                        simetrica = false;
+                        break;
+                    }
+                }
+            }
+
+            if (simetrica) {
+                msgEl.textContent = "✦ Reflexo perfeito! Os dois lados do eixo de obsidiana brilham em total harmonia.";
+                msgEl.className = "puzzle-mensagem sucesso";
+                if (nextEl) nextEl.style.display = "block";
+            } else {
+                msgEl.textContent = "O reflexo no vidro escuro ainda não coincide com as estrelas acesas acima do eixo.";
+                msgEl.className = "puzzle-mensagem";
+                if (nextEl) nextEl.style.display = "none";
+            }
+        }
+
+        function iniciar() {
+            gerarPadraoSuperior();
+            msgEl.textContent = "Espelhe as estrelas acesas (✦) do lado superior nos ladrilhos abaixo do eixo ◈.";
+            msgEl.className = "puzzle-mensagem";
+            if (nextEl) nextEl.style.display = "none";
+            renderizar();
+        }
+
+        resetBtn.addEventListener("click", iniciar);
+        iniciar();
+    }
+
+    global.NavePuzzles = global.NavePuzzles || {};
+    global.NavePuzzles.montarMatrizReflexos = montarMatrizReflexos;
+
+    if (document.getElementById("puzzle-matriz-reflexos")) {
+        montarMatrizReflexos();
+    }
+})(window);
+
+
+/**
+ * Módulo: Constelação de Esferas Suspensas (Equilíbrio de Ramos)
+ * Sala do Equilíbrio
+ */
+(function (global) {
+    "use strict";
+
+    const CENARIOS = [
+        {
+            valores: [15, 30, 45],
+            topoDesbalanceado: 15,
+            novoTopoCorreto: 30,
+            ramoEsq: 15,
+            ramoDir: 45,
+            ladoPesado: "direito"
+        },
+        {
+            valores: [20, 40, 60],
+            topoDesbalanceado: 60,
+            novoTopoCorreto: 40,
+            ramoEsq: 20,
+            ramoDir: 60,
+            ladoPesado: "esquerdo"
+        },
+        {
+            valores: [10, 25, 50],
+            topoDesbalanceado: 10,
+            novoTopoCorreto: 25,
+            ramoEsq: 10,
+            ramoDir: 50,
+            ladoPesado: "direito"
+        }
+    ];
+
+    function montarArvoreEquilibrio(opcoes) {
+        const cfg = Object.assign({
+            containerId: "puzzle-arvore-equilibrio",
+            nextContainerId: "chapbook-next"
+        }, opcoes || {});
+
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="puzzle-box">
+                <div class="puzzle-titulo">⟡ CONSTELAÇÃO GRAVITACIONAL INSTÁVEL</div>
+                <div class="puzzle-subtitulo" id="${cfg.containerId}-desc"></div>
+                <div id="${cfg.containerId}-visual" style="margin:15px 0;"></div>
+
+                <div class="puzzle-titulo">◈ ESCOLHA A ESFERA QUE DEVE OCUPAR O ÁPICE</div>
+                <div class="puzzle-linha" id="${cfg.containerId}-botoes"></div>
+
+                <p class="puzzle-mensagem" id="${cfg.containerId}-msg"></p>
+                <button type="button" class="puzzle-btn" id="${cfg.containerId}-reset">⧗ Outra configuração de esferas</button>
+            </div>
+        `;
+
+        const descEl = document.getElementById(`${cfg.containerId}-desc`);
+        const visualEl = document.getElementById(`${cfg.containerId}-visual`);
+        const botoesEl = document.getElementById(`${cfg.containerId}-botoes`);
+        const msgEl = document.getElementById(`${cfg.containerId}-msg`);
+        const resetBtn = document.getElementById(`${cfg.containerId}-reset`);
+        const nextEl = document.getElementById(cfg.nextContainerId);
+
+        let indiceCenario = 0;
+
+        function svgDesbalanceada(c) {
+            if (c.ladoPesado === "direito") {
+                return `
+                    <svg class="puzzle-arvore-svg" width="320" height="190" viewBox="0 0 320 190">
+                        <line x1="90" y1="35" x2="160" y2="95" stroke="#ff6b6b" stroke-width="3"/>
+                        <line x1="160" y1="95" x2="230" y2="155" stroke="#ff6b6b" stroke-width="3"/>
+                        <circle cx="90" cy="35" r="22" fill="#1b3a5c" stroke="#ff6b6b" stroke-width="3"/>
+                        <text x="90" y="41" text-anchor="middle" fill="#fff" font-weight="bold">${c.valores[0]}</text>
+                        <circle cx="160" cy="95" r="22" fill="#1b3a5c" stroke="#5aa9ff" stroke-width="3"/>
+                        <text x="160" y="101" text-anchor="middle" fill="#fff" font-weight="bold">${c.valores[1]}</text>
+                        <circle cx="230" cy="155" r="22" fill="#1b3a5c" stroke="#5aa9ff" stroke-width="3"/>
+                        <text x="230" y="161" text-anchor="middle" fill="#fff" font-weight="bold">${c.valores[2]}</text>
+                    </svg>
+                `;
+            }
+            return `
+                <svg class="puzzle-arvore-svg" width="320" height="190" viewBox="0 0 320 190">
+                    <line x1="230" y1="35" x2="160" y2="95" stroke="#ff6b6b" stroke-width="3"/>
+                    <line x1="160" y1="95" x2="90" y2="155" stroke="#ff6b6b" stroke-width="3"/>
+                    <circle cx="230" cy="35" r="22" fill="#1b3a5c" stroke="#ff6b6b" stroke-width="3"/>
+                    <text x="230" y="41" text-anchor="middle" fill="#fff" font-weight="bold">${c.valores[2]}</text>
+                    <circle cx="160" cy="95" r="22" fill="#1b3a5c" stroke="#5aa9ff" stroke-width="3"/>
+                    <text x="160" y="101" text-anchor="middle" fill="#fff" font-weight="bold">${c.valores[1]}</text>
+                    <circle cx="90" cy="155" r="22" fill="#1b3a5c" stroke="#5aa9ff" stroke-width="3"/>
+                    <text x="90" y="161" text-anchor="middle" fill="#fff" font-weight="bold">${c.valores[0]}</text>
+                </svg>
+            `;
+        }
+
+        function svgEquilibrada(c) {
+            return `
+                <svg class="puzzle-arvore-svg" width="320" height="160" viewBox="0 0 320 160">
+                    <line x1="160" y1="40" x2="90" y2="115" stroke="#2ec4b6" stroke-width="3"/>
+                    <line x1="160" y1="40" x2="230" y2="115" stroke="#2ec4b6" stroke-width="3"/>
+                    <circle cx="160" cy="40" r="24" fill="#1b4d4a" stroke="#2ec4b6" stroke-width="3"/>
+                    <text x="160" y="46" text-anchor="middle" fill="#fff" font-weight="bold">${c.novoTopoCorreto}</text>
+                    <circle cx="90" cy="115" r="22" fill="#1b3a5c" stroke="#2ec4b6" stroke-width="3"/>
+                    <text x="90" y="121" text-anchor="middle" fill="#fff" font-weight="bold">${c.ramoEsq}</text>
+                    <circle cx="230" cy="115" r="22" fill="#1b3a5c" stroke="#2ec4b6" stroke-width="3"/>
+                    <text x="230" y="121" text-anchor="middle" fill="#fff" font-weight="bold">${c.ramoDir}</text>
+                </svg>
+            `;
+        }
+
+        function iniciar() {
+            const c = CENARIOS[indiceCenario % CENARIOS.length];
+            descEl.innerHTML = `As esferas luminosas pendem para o lado <strong>${c.ladoPesado}</strong> a partir do ápice atual (<strong>${c.topoDesbalanceado}</strong>). Pela lei do observatório, a esfera menor deve repousar à esquerda e a maior à direita. Qual esfera deve ser erguida ao ápice central para equilibrar os dois lados?`;
+            visualEl.innerHTML = svgDesbalanceada(c);
+            msgEl.textContent = "";
+            msgEl.className = "puzzle-mensagem";
+            if (nextEl) nextEl.style.display = "none";
+
+            botoesEl.innerHTML = "";
+            c.valores.forEach((val) => {
+                const btn = document.createElement("div");
+                btn.className = "puzzle-simbolo interativo";
+                btn.style.width = "92px";
+                btn.style.fontSize = "18px";
+                btn.innerHTML = `<span>◉ ${val}</span>`;
+
+                btn.addEventListener("click", () => {
+                    if (val === c.novoTopoCorreto) {
+                        visualEl.innerHTML = svgEquilibrada(c);
+                        msgEl.textContent = `✦ Constelação estabilizada! Com a esfera ${val} no ápice, a menor (${c.ramoEsq}) repousa à esquerda e a maior (${c.ramoDir}) à direita na mesma altura.`;
+                        msgEl.className = "puzzle-mensagem sucesso";
+                        if (nextEl) nextEl.style.display = "block";
+                    } else {
+                        msgEl.textContent = `❖ Com a esfera ${val} no ápice, um dos lados permanece vazio e a estrutura continua pendendo. Escolha a esfera de energia intermediária!`;
+                        msgEl.className = "puzzle-mensagem erro";
+                    }
+                });
+
+                botoesEl.appendChild(btn);
+            });
+        }
+
+        resetBtn.addEventListener("click", () => {
+            indiceCenario++;
+            iniciar();
+        });
+
+        iniciar();
+    }
+
+    global.NavePuzzles = global.NavePuzzles || {};
+    global.NavePuzzles.montarArvoreEquilibrio = montarArvoreEquilibrio;
+
+    if (document.getElementById("puzzle-arvore-equilibrio")) {
+        montarArvoreEquilibrio();
+    }
+})(window);
+
+
+/**
+ * Módulo: Bancada dos Cilindros de Plasma
+ * Sala da Ordenação
+ */
+(function (global) {
+    "use strict";
+
+    const CONJUNTOS = [
+        [42, 15, 78, 23, 9],
+        [64, 25, 12, 88, 31],
+        [50, 18, 95, 7, 36]
+    ];
+
+    const CAMARAS = ["I", "II", "III", "IV", "V"];
+
+    function montarOrdenacaoEnergia(opcoes) {
+        const cfg = Object.assign({
+            containerId: "puzzle-ordenacao-energia",
+            nextContainerId: "chapbook-next"
+        }, opcoes || {});
+
+        const container = document.getElementById(cfg.containerId);
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="puzzle-box">
+                <div class="puzzle-titulo">⟡ BANCADA DE CILINDROS DE PLASMA</div>
+                <div class="puzzle-subtitulo">
+                    Toque em dois cilindros para <strong>permutar seus lugares</strong> na bancada até que a intensidade luminosa cresça continuamente da esquerda para a direita.
+                </div>
+                <div class="puzzle-linha" id="${cfg.containerId}-vetor"></div>
+                <div class="puzzle-subtitulo" id="${cfg.containerId}-contador">Permutações realizadas: 0</div>
+                <p class="puzzle-mensagem" id="${cfg.containerId}-msg"></p>
+                <button type="button" class="puzzle-btn" id="${cfg.containerId}-reset">⧗ Nova carga nos cilindros</button>
+            </div>
+        `;
+
+        const vetorDiv = document.getElementById(`${cfg.containerId}-vetor`);
+        const contadorEl = document.getElementById(`${cfg.containerId}-contador`);
+        const msgEl = document.getElementById(`${cfg.containerId}-msg`);
+        const resetBtn = document.getElementById(`${cfg.containerId}-reset`);
+        const nextEl = document.getElementById(cfg.nextContainerId);
+
+        let indiceConjunto = 0;
+        let cilindros = [];
+        let selecionadoIdx = null;
+        let trocas = 0;
+
+        function estaEmHarmoniaCrescente(arr) {
+            for (let i = 0; i < arr.length - 1; i++) {
+                if (arr[i] > arr[i + 1]) return false;
+            }
+            return true;
+        }
+
+        function renderizar() {
+            vetorDiv.innerHTML = "";
+            cilindros.forEach((valor, idx) => {
+                const el = document.createElement("div");
+                el.className = "puzzle-simbolo interativo" + (selecionadoIdx === idx ? " selecionado" : "");
+                el.style.width = "68px";
+                el.style.height = "68px";
+                el.style.fontSize = "22px";
+                el.innerHTML = `<span>${valor}</span><span class="puzzle-slot-label">⬟ ${CAMARAS[idx]}</span>`;
+
+                el.addEventListener("click", () => {
+                    if (selecionadoIdx === null) {
+                        selecionadoIdx = idx;
+                        renderizar();
+                    } else if (selecionadoIdx === idx) {
+                        selecionadoIdx = null;
+                        renderizar();
+                    } else {
+                        const temp = cilindros[selecionadoIdx];
+                        cilindros[selecionadoIdx] = cilindros[idx];
+                        cilindros[idx] = temp;
+                        selecionadoIdx = null;
+                        trocas++;
+                        contadorEl.textContent = `Permutações realizadas: ${trocas}`;
+                        renderizar();
+                        verificar();
+                    }
+                });
+
+                vetorDiv.appendChild(el);
+            });
+        }
+
+        function verificar() {
+            if (estaEmHarmoniaCrescente(cilindros)) {
+                msgEl.textContent = `✦ Fluxo ascendente estabilizado após ${trocas} permutações! Os reatores pulsam em harmonia.`;
+                msgEl.className = "puzzle-mensagem sucesso";
+                if (nextEl) nextEl.style.display = "block";
+            } else {
+                msgEl.textContent = "A corrente ainda encontra turbulência: há cilindros mais intensos posicionados antes de cilindros mais fracos.";
+                msgEl.className = "puzzle-mensagem";
+                if (nextEl) nextEl.style.display = "none";
+            }
+        }
+
+        function iniciar() {
+            cilindros = [...CONJUNTOS[indiceConjunto % CONJUNTOS.length]];
+            selecionadoIdx = null;
+            trocas = 0;
+            contadorEl.textContent = "Permutações realizadas: 0";
+            msgEl.textContent = "Toque em dois cilindros na bancada para trocar suas posições.";
+            msgEl.className = "puzzle-mensagem";
+            if (nextEl) nextEl.style.display = "none";
+            renderizar();
+        }
+
+        resetBtn.addEventListener("click", () => {
+            indiceConjunto++;
+            iniciar();
+        });
+
+        iniciar();
+    }
+
+    global.NavePuzzles = global.NavePuzzles || {};
+    global.NavePuzzles.montarOrdenacaoEnergia = montarOrdenacaoEnergia;
+
+    if (document.getElementById("puzzle-ordenacao-energia")) {
+        montarOrdenacaoEnergia();
+    }
+})(window);
+
+
+
+// Carregador automático e MutationObserver para montar os puzzles assim que o Chapbook 2 renderizar a passagem
+(function () {
+    const MAPA_CONTAINERS = {
+        "puzzle-fila-basica": {
+            fn: "montarFilaBasica",
+            src: "puzzles/fila-basica.js"
+        },
+        "puzzle-fila-memoria": {
+            fn: "montarFilaMemoria",
+            src: "puzzles/fila-memoria.js"
+        },
+        "puzzle-pilha-harmonia": {
+            fn: "montarPilhaHarmonia",
+            src: "puzzles/pilha-harmonia.js"
+        },
+        "puzzle-lista-dupla": {
+            fn: "montarListaDuplaCodigo",
+            src: "puzzles/lista-dupla-codigo.js"
+        },
+        "puzzle-matriz-reflexos": {
+            fn: "montarMatrizReflexos",
+            src: "puzzles/matriz-reflexos.js"
+        },
+        "puzzle-arvore-equilibrio": {
+            fn: "montarArvoreEquilibrio",
+            src: "puzzles/arvore-equilibrio.js"
+        },
+        "puzzle-ordenacao-energia": {
+            fn: "montarOrdenacaoEnergia",
+            src: "puzzles/ordenacao-energia.js"
+        }
+    };
+
+    function montarOuCarregar(id, config) {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.puzzleAtivo === "true") return;
+        el.dataset.puzzleAtivo = "true";
+
+        if (window.NavePuzzles && typeof window.NavePuzzles[config.fn] === "function") {
+            window.NavePuzzles[config.fn]({ containerId: id, nextContainerId: "chapbook-next" });
+            return;
+        }
+
+        const script = document.createElement("script");
+        script.src = config.src;
+        script.onload = function () {
+            if (window.NavePuzzles && typeof window.NavePuzzles[config.fn] === "function") {
+                window.NavePuzzles[config.fn]({ containerId: id, nextContainerId: "chapbook-next" });
+            }
+        };
+        document.head.appendChild(script);
+    }
+
+    function verificarContainers() {
+        Object.keys(MAPA_CONTAINERS).forEach(function (id) {
+            if (document.getElementById(id)) {
+                montarOuCarregar(id, MAPA_CONTAINERS[id]);
+            }
+        });
+    }
+
+    if (typeof MutationObserver !== "undefined") {
+        const obs = new MutationObserver(function () {
+            verificarContainers();
+        });
+        if (document.body) {
+            obs.observe(document.body, { childList: true, subtree: true });
+        } else {
+            document.addEventListener("DOMContentLoaded", function () {
+                obs.observe(document.body, { childList: true, subtree: true });
+                verificarContainers();
+            });
+        }
+    }
+    setInterval(verificarContainers, 300);
+})();
+</script><tw-passagedata pid="1" name="Introdução" tags="" position="700,100" size="100,100">runaFluxo: false
+runaRessonancia: false
+runaElos: false
+runaEspelho: false
+runaConstelacao: false
+runaAscensao: false
+--
+A nave surgiu no meio do vazio como uma cidade silenciosa. Não havia sinais de tripulação, motores ativos ou qualquer transmissão de emergência. Ainda assim, os sistemas pareciam vivos. Ao entrar, você encontra corredores banhados por uma luz azul suave e paredes cobertas por glifos que pulsam lentamente. A curiosidade vence a prudência, guiando seus passos até uma imensa câmara circular no coração da embarcação.
+
+A comporta principal desliza e se tranca atrás de você com um sussurro metálico. Não há maçanetas, painéis humanos ou frestas por onde sair. No centro do salão ergue-se um altar hexagonal com seis cavidades vazias e três estruturas translúcidas exibindo símbolos em movimento: `▲`, `●` e `◆`. Acima delas, uma inscrição holográfica se materializa no ar: **“Para abrir o caminho entre as estrelas, compreenda a harmonia invisível que governa cada câmara.”**
+
+Você observa as estruturas e percebe que a luz reage à sua aproximação. A nave não está abandonada — ela é um santuário tecnológico aguardando alguém capaz de decifrar seus mecanismos ancestrais.
+
+[[⟡ Aproximar-se do altar hexagonal no centro da câmara-&gt;HUB]]</tw-passagedata><tw-passagedata pid="2" name="HUB" tags="" position="700,250" size="100,100">O grande salão circular pulsa como o núcleo vital do colosso alienígena. O teto desaparece na penumbra estrelada acima, enquanto veios de luz azul percorrem o piso e se dividem em direção a seis portais monumentais. No altar central, seis cavidades exibem o estado das **Runas Ancestrais**:
+
+[if runaFluxo]
+* **▲ Runa da Correnteza (Portal dos Sinais em Travessia):** Acesa em azul-celeste
+[else]
+* **▲ Runa da Correnteza (Portal dos Sinais em Travessia):** Cavidade vazia
+[continue]
+[if runaRessonancia]
+* **♫ Runa do Eco Profundo (Portal das Colunas Cantantes):** Acesa em violeta
+[else]
+* **♫ Runa do Eco Profundo (Portal das Colunas Cantantes):** Cavidade vazia
+[continue]
+[if runaElos]
+* **⇌ Runa dos Feixes Gêmeos (Portal dos Cristais Suspensos):** Acesa em ciano
+[else]
+* **⇌ Runa dos Feixes Gêmeos (Portal dos Cristais Suspensos):** Cavidade vazia
+[continue]
+[if runaEspelho]
+* **◈ Runa do Reflexo de Obsidiana (Portal do Espelho Escuro):** Acesa em prata
+[else]
+* **◈ Runa do Reflexo de Obsidiana (Portal do Espelho Escuro):** Cavidade vazia
+[continue]
+[if runaConstelacao]
+* **◉ Runa da Balança Estelar (Portal das Esferas Suspensas):** Acesa em esmeralda
+[else]
+* **◉ Runa da Balança Estelar (Portal das Esferas Suspensas):** Cavidade vazia
+[continue]
+[if runaAscensao]
+* **⬟ Runa da Chama Crescente (Portal das Fornalhas de Plasma):** Acesa em ouro
+[else]
+* **⬟ Runa da Chama Crescente (Portal das Fornalhas de Plasma):** Cavidade vazia
+[continue]
+
+Cada portal ao redor do salão emana uma energia distinta. Você respira fundo, ajusta os sensores do traje espacial e escolhe qual mistério investigar.
+
+[if runaFluxo &amp;&amp; runaRessonancia &amp;&amp; runaElos &amp;&amp; runaEspelho &amp;&amp; runaConstelacao &amp;&amp; runaAscensao]
+Com as seis Runas Ancestrais encaixadas no altar hexagonal, um pilar de luz dourada irrompe até a cúpula, destrancando o passadiço estelar da nave!
+
+[[✦ Unir o fulgor das seis Runas e despertar o núcleo da nave-&gt;DESFECHO]]
+[continue]
+
+[[▲ Atravessar o portal onde glifos luminosos deslizam em túnel-&gt;SALA DOS PADRÕES]]
+
+[[♫ Seguir os acordes que vibram além do arco abobadado-&gt;SALA DA HARMONIA]]
+
+[[⇌ Explorar a galeria de cristais unidos por fios de luz-&gt;SALA DO CÓDIGO]]
+
+[[◈ Passar pela fenda silenciosa de vidro negro e reflexos-&gt;SALA DOS REFLEXOS]]
+
+[[◉ Subir ao observatório onde astros luminosos pendem no ar-&gt;SALA DO EQUILÍBRIO]]
+
+[[⬟ Entrar na câmara aquecida pelos cinco cilindros de plasma-&gt;SALA DA ORDENAÇÃO]]</tw-passagedata><tw-passagedata pid="3" name="SALA DOS PADRÕES" tags="" position="150,450" size="100,100">O portal se fecha sem ruído às suas costas. Diante de você, um longo condutor de vidro translúcido corta a sala de uma parede à outra. Dentro dele, glifos luminosos — `▲`, `●`, `◆` e `★` — deslizam suavemente como gotas de luz levadas por uma correnteza estreita demais para permitir ultrapassagens.
+
+No centro da câmara, um orbe flutuante projeta cópias desses símbolos no ar, aguardando que você alinhe a comporta de saída do condutor. Sempre que um símbolo tenta sair fora do seu momento, o feixe se dissipa em faíscas azuladas.
+
+Para despertar a runa adormecida no interior do orbe, você precisa compreender a lei silenciosa daquele túnel de cristal.
+
+[[▲ Acompanhar o primeiro glifo desde a nascente do túnel-&gt;OBSERVAÇÃO PADRÕES]]
+
+[[● Observar a comporta estreita na extremidade de saída-&gt;OBSERVAÇÃO PADRÕES]]
+
+[[◆ Verificar se algum símbolo consegue ultrapassar o anterior-&gt;OBSERVAÇÃO PADRÕES]]
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="4" name="OBSERVAÇÃO PADRÕES" tags="" position="150,600" size="100,100">Ao observar atentamente o interior do tubo translúcido, o segredo do mecanismo se revela com clareza. O condutor é tão estreito quanto um feixe de laser: nenhum glifo jamais passa à frente daquele que entrou antes dele.
+
+O primeiro sinal luminoso a mergulhar na nascente do túnel é, invariavelmente, o primeiro a emergir na outra ponta. Os sinais seguintes aguardam sua vez, avançando um após o outro na exata sequência de chegada.
+
+Sentindo a vibração do orbe central, você estende as mãos sobre os controles luminosos para conduzir as duas travessias de luz.
+
+[[⟡ Tocar os glifos do orbe e iniciar a primeira travessia-&gt;DESAFIO DOS PADRÕES]]
+
+[[◁ Recuar para a entrada da câmara translúcida-&gt;SALA DOS PADRÕES]]</tw-passagedata><tw-passagedata pid="5" name="DESAFIO DOS PADRÕES" tags="" position="150,750" size="100,100">Quatro glifos suspensos acendem acima do condutor principal, exibindo a sequência em que mergulharam na corrente luminosa. Na superfície do console, caracteres ancestrais se traduzem no seu visor: **“Aquele que inicia a jornada deve abrir a travessia.”**
+
+Reproduza no condutor inferior a ordem exata em que os quatro glifos devem emergir na outra extremidade para destravar a câmara interna.
+
+&lt;div id=&quot;puzzle-fila-basica&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;puzzles/fila-basica.js&quot;&gt;&lt;/script&gt;
+
+&lt;div id=&quot;chapbook-next&quot; style=&quot;display:none; margin-top:18px;&quot;&gt;
+
+[[✦ Avançar para o túnel de névoa luminosa-&gt;Desafio da Fila]]
+
+&lt;/div&gt;
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="6" name="Desafio da Fila" tags="" position="150,900" size="100,100">O orbe gira sobre seu eixo e envolve o condutor em uma névoa prateada. Agora os glifos não permanecem visíveis ao mesmo tempo: um símbolo surge, mergulha no túnel nebuloso e some de vista; logo depois entra o segundo, o terceiro e o quarto.
+
+Embora a névoa esconda o interior do condutor, a lei da correnteza permanece inalterada. Confie na sua observação para posicionar na comporta de saída a sequência exata em que os glifos emergirão da névoa.
+
+&lt;div id=&quot;puzzle-fila-memoria&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;puzzles/fila-memoria.js&quot;&gt;&lt;/script&gt;
+
+&lt;div id=&quot;chapbook-next&quot; style=&quot;display:none; margin-top:18px;&quot;&gt;
+
+[[▲ Erguer a Runa da Correnteza do interior do orbe-&gt;RUNA DOS PADRÕES]]
+
+&lt;/div&gt;
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="7" name="RUNA DOS PADRÕES" tags="" position="150,1050" size="100,100">runaFluxo: true
+--
+Assim que o quarto glifo atravessa a comporta na ordem exata de sua chegada, a névoa se dissipa em um clarão sereno. O orbe central se abre em pétalas metálicas, revelando um cristal azul-celeste marcado com o símbolo `▲`: a **Runa da Correnteza**.
+
+Ao recolher o artefato, você sente o fluxo de luz correr livremente sob o piso da câmara em direção ao coração da nave.
+
+O portal principal desliza, convidando você de volta ao salão hexagonal.
+
+[[⟡ Levar a Runa da Correnteza ao altar central-&gt;HUB]]</tw-passagedata><tw-passagedata pid="8" name="SALA DA HARMONIA" tags="" position="370,450" size="100,100">Assim que você cruza o arco de entrada, ecos profundos reverberam pelas paredes curvas da câmara. No centro ergue-se um estreito cilindro vertical de cristal aberto apenas no topo, semelhante a um poço de luz invertido.
+
+De tempos em tempos, notas musicais ganham forma como anéis luminosos — `♪ α`, `♫ β`, `♬ γ`, `♩ δ` — que descem pela abertura superior e pousam uns sobre os outros. Os primeiros anéis ficam retidos no fundo do cilindro sob o peso luminoso daqueles que desceram por último.
+
+Para silenciar a dissonância e alcançar o artefato guardado no pedestal, você precisa descobrir como esvaziar o cilindro de cristal.
+
+[[▽ Examinar o anel que repousa na coroa superior do cilindro-&gt;OBSERVAÇÃO HARMONIA]]
+
+[[△ Tentar tocar diretamente os anéis presos na base-&gt;OBSERVAÇÃO HARMONIA]]
+
+[[♫ Escutar a ordem em que os ecos ressoam na cúpula-&gt;OBSERVAÇÃO HARMONIA]]
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="9" name="OBSERVAÇÃO HARMONIA" tags="" position="370,600" size="100,100">Ao aproximar a luva do cilindro vertical, uma barreira de força impede qualquer contato com os anéis inferiores: cada camada é selada pelo anel apoiado imediatamente acima dela. Apenas o anel que repousa livremente no topo da coluna pode ser erguido.
+
+A lei acústica da câmara torna-se evidente: o último anel a descer sobre a coluna deve ser o primeiro a subir de volta. Somente à medida que as camadas superiores são retiradas, uma a uma, os primeiros ecos depositados no fundo voltam a ficar livres.
+
+Você se posiciona diante dos diapasões luminosos para reger a libertação dos anéis.
+
+[[♫ Tocar os diapasões e libertar os anéis da coluna-&gt;DESAFIO DA HARMONIA]]
+
+[[◁ Recuar para a entrada da câmara abobadada-&gt;SALA DA HARMONIA]]</tw-passagedata><tw-passagedata pid="10" name="DESAFIO DA HARMONIA" tags="" position="370,750" size="100,100">Quatro anéis sonoros descem em sequência e repousam dentro do cilindro vertical. Ao redor da coluna, glifos violetas brilham com um aviso ancestral: **“Para alcançar a origem nas profundezas, desfaça o caminho a partir do último passo no topo.”**
+
+Toque nos símbolos sonoros na ordem exata em que devem deixar o cilindro vertical, começando pelo anel mais alto da coroa até libertar o que repousa na base.
+
+&lt;div id=&quot;puzzle-pilha-harmonia&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;puzzles/pilha-harmonia.js&quot;&gt;&lt;/script&gt;
+
+&lt;div id=&quot;chapbook-next&quot; style=&quot;display:none; margin-top:18px;&quot;&gt;
+
+[[♫ Recolher a Runa do Eco Profundo no fundo do cilindro-&gt;RUNA DA HARMONIA]]
+
+&lt;/div&gt;
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="11" name="RUNA DA HARMONIA" tags="" position="370,900" size="100,100">runaRessonancia: true
+--
+Quando o último anel da base se eleva e se dissolve no ar, um acorde límpido percorre a cúpula da câmara. No fundo do cilindro agora livre de todas as camadas, brilha um cristal violeta gravado com o glifo `♫`: a **Runa do Eco Profundo**.
+
+Você guarda o artefato junto ao traje enquanto os anéis sonoros da sala entram em repouso harmônico.
+
+A passagem arqueada na parede curva se ilumina, apontando o caminho de retorno ao salão principal.
+
+[[⟡ Levar a Runa do Eco Profundo ao altar central-&gt;HUB]]</tw-passagedata><tw-passagedata pid="12" name="SALA DO CÓDIGO" tags="" position="590,450" size="100,100">A galeria é iluminada por dezenas de prismas translúcidos suspensos no vazio. Ao contrário das câmaras anteriores, esses cristais não estão encostados uns nos outros: eles flutuam distantes no espaço e só conseguem se comunicar através de duplos fios de luz lançados entre um prisma e outro.
+
+No centro da galeria, três grandes cristais — marcados como `α`, `β` e `γ` — piscam em alerta. Seus emissores laterais foram desviados, lançando feixes para o cristal errado e impedindo que o pulso de energia viaje de `α` até `γ` e retorne de `γ` até `α`.
+
+Você caminha pela passarela suspensa para examinar os engates luminosos de cada cristal.
+
+[[◁ Examinar os receptores voltados para trás em cada cristal-&gt;OBSERVAÇÃO CÓDIGO]]
+
+[[▷ Seguir os feixes projetados para a frente na corrente-&gt;OBSERVAÇÃO CÓDIGO]]
+
+[[∅ Observar os símbolos de vazio nas duas pontas da galeria-&gt;OBSERVAÇÃO CÓDIGO]]
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="13" name="OBSERVAÇÃO CÓDIGO" tags="" position="590,600" size="100,100">Ao inspecionar de perto a arquitetura dos prismas, você compreende como a corrente se mantém unida no espaço. Cada cristal possui duas lentes laterais: a lente esquerda (`◁`) deve sempre mirar o cristal imediatamente anterior, enquanto a lente direita (`▷`) deve mirar o cristal imediatamente seguinte.
+
+Assim, o cristal central `β` precisa apontar simultaneamente para `α` atrás de si e para `γ` à sua frente. Já a lente anterior do primeiro cristal (`α`) e a lente seguinte do último cristal (`γ`), por não terem vizinhos naquelas direções, devem apontar para o símbolo do vazio estelar (`∅`).
+
+Você se aproxima do console de refração para alinhar as seis lentes da corrente.
+
+[[⇌ Alinhar os feixes gêmeos entre os três cristais-&gt;DESAFIO DO CÓDIGO]]
+
+[[◁ Recuar para a entrada da galeria suspensa-&gt;SALA DO CÓDIGO]]</tw-passagedata><tw-passagedata pid="14" name="DESAFIO DO CÓDIGO" tags="" position="590,750" size="100,100">Os três prismas principais (`α`, `β` e `γ`) flutuam diante de você com seus feixes desalinhados. Uma inscrição em ciano pulsa no ar: **“Nenhum elo está completo se não reconhecer tanto aquele que o precede quanto aquele que o sucede.”**
+
+Toque nos emissores laterais de cada cristal até formar a corrente luminosa contínua nos dois sentidos (`∅ ◁ α ⇌ β ⇌ γ ▷ ∅`).
+
+&lt;div id=&quot;puzzle-lista-dupla&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;puzzles/lista-dupla-codigo.js&quot;&gt;&lt;/script&gt;
+
+&lt;div id=&quot;chapbook-next&quot; style=&quot;display:none; margin-top:18px;&quot;&gt;
+
+[[⇌ Tomar a Runa dos Feixes Gêmeos no centro da corrente-&gt;RUNA DO CÓDIGO]]
+
+&lt;/div&gt;
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="15" name="RUNA DO CÓDIGO" tags="" position="590,900" size="100,100">runaElos: true
+--
+No instante em que o sexto feixe encontra seu par, uma ponte dupla de luz ciano une os cristais `α`, `β` e `γ`, fazendo a energia fluir em ida e volta sem interrupções. Entre os feixes entrelaçados condensa-se um artefato translúcido com o glifo `⇌`: a **Runa dos Feixes Gêmeos**.
+
+Você recolhe a runa, vendo todos os prismas da galeria se iluminarem em resposta.
+
+O portal da galeria se abre suavemente às suas costas para o retorno ao salão central.
+
+[[⟡ Levar a Runa dos Feixes Gêmeos ao altar central-&gt;HUB]]</tw-passagedata><tw-passagedata pid="16" name="SALA DOS REFLEXOS" tags="" position="810,450" size="100,100">A fenda de entrada desaparece atrás de você, revelando um salão silencioso cujo piso é composto por dezesseis ladrilhos de obsidiana negra dispostos em um quadrado perfeito. Quatro cristais prateados (`◈`) cortam o chão em linha diagonal de um canto ao outro, dividindo o mosaico em duas metades triangulares.
+
+Ao olhar para baixo, você nota uma anomalia: na metade além da linha diagonal, pequenos astros luminosos (`✦`) brilham em ladrilhos específicos; porém, na metade sob os seus pés, os ladrilhos permanecem escuros, quebrando o reflexo do salão.
+
+Você contorna a borda de obsidiana para estudar a posição das estrelas no piso.
+
+[[◈ Seguir a linha diagonal de cristais que divide o chão-&gt;OBSERVAÇÃO REFLEXOS]]
+
+[[✦ Medir a distância de cada estrela até o eixo diagonal-&gt;OBSERVAÇÃO REFLEXOS]]
+
+[[☾ Procurar no lado escuro os pontos correspondentes ao reflexo-&gt;OBSERVAÇÃO REFLEXOS]]
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="17" name="OBSERVAÇÃO REFLEXOS" tags="" position="810,600" size="100,100">Caminhando ao longo da borda do mosaico, você percebe que as fileiras e colunas são numeradas por glifos romanos de `I` a `IV`. A linha diagonal de cristais (`◈`) une os pontos onde a fileira e a coluna possuem o mesmo símbolo (`I·I`, `II·II`, `III·III`, `IV·IV`), funcionando como um espelho perfeito no chão.
+
+Para restaurar a harmonia da câmara, cada estrela acesa em uma posição do lado superior (como na fileira `I`, coluna `III`) exige que uma estrela idêntica seja acesa na posição invertida do outro lado do espelho (fileira `III`, coluna `I`).
+
+Compreendendo a lei do espelho diagonal, você pisa diante do painel de obsidiana.
+
+[[◈ Despertar os ladrilhos adormecidos no espelho de obsidiana-&gt;DESAFIO DOS REFLEXOS]]
+
+[[◁ Recuar para a entrada da câmara silenciosa-&gt;SALA DOS REFLEXOS]]</tw-passagedata><tw-passagedata pid="18" name="DESAFIO DOS REFLEXOS" tags="" position="810,750" size="100,100">O mosaico de dezesseis ladrilhos aguarda sob os seus pés. Os cristais do eixo diagonal (`◈`) e as estrelas da metade superior (`✦`) brilham com luz própria. Na superfície escura surge o enigma: **“O que resplandece de um lado do eixo deve encontrar sua imagem exata quando as coordenadas se invertem.”**
+
+Toque nos ladrilhos abaixo da linha diagonal para espelhar cada estrela acesa na metade oposta do piso.
+
+&lt;div id=&quot;puzzle-matriz-reflexos&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;puzzles/matriz-reflexos.js&quot;&gt;&lt;/script&gt;
+
+&lt;div id=&quot;chapbook-next&quot; style=&quot;display:none; margin-top:18px;&quot;&gt;
+
+[[◈ Erguer a Runa do Reflexo de Obsidiana do centro do espelho-&gt;RUNA DOS REFLEXOS]]
+
+&lt;/div&gt;
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="19" name="RUNA DOS REFLEXOS" tags="" position="810,900" size="100,100">runaEspelho: true
+--
+Quando o último ladrilho espelhado se acende, as duas metades do piso tornam-se imagens perfeitas uma da outra. Da linha diagonal de obsidiana eleva-se um cristal prateado marcado com o glifo `◈`: a **Runa do Reflexo de Obsidiana**.
+
+Ao tocá-la, as paredes espelhadas da sala perdem sua distorção e refletem sua imagem com clareza cristalina.
+
+A fenda silenciosa se abre novamente, iluminando o caminho de volta ao salão hexagonal.
+
+[[⟡ Levar a Runa do Reflexo de Obsidiana ao altar central-&gt;HUB]]</tw-passagedata><tw-passagedata pid="20" name="SALA DO EQUILÍBRIO" tags="" position="1030,450" size="100,100">Você sobe a rampa até um observatório circular sob uma abóbada estrelada. Suspensas no ar, três esferas de luz numeradas conectam-se por hastes gravitacionais, onde a esfera mais alta sustenta as demais abaixo de si.
+
+Contudo, a constelação está perigosamente inclinada: todas as esferas estão pendendo em cascata para um único lado, como uma balança cujo braço oposto ficou completamente vazio. O campo gravitacional da sala oscila sob o peso desigual da estrutura.
+
+Você circula pelo anel do observatório para entender como as esferas se distribuem no espaço.
+
+[[◉ Observar a inclinação das hastes gravitacionais-&gt;OBSERVAÇÃO EQUILÍBRIO]]
+
+[[⟡ Comparar a intensidade numérica gravada nas três esferas-&gt;OBSERVAÇÃO EQUILÍBRIO]]
+
+[[⚖ Imaginar qual esfera deveria ocupar o ponto mais alto-&gt;OBSERVAÇÃO EQUILÍBRIO]]
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="21" name="OBSERVAÇÃO EQUILÍBRIO" tags="" position="1030,600" size="100,100">Analisando os feixes gravitacionais, você descobre a dupla lei que governa o observatório. A primeira é a lei da direção: a partir de qualquer esfera superior, os astros de **menor** intensidade são sempre atraídos para o ramo da **esquerda**, enquanto os de **maior** intensidade são atraídos para o ramo da **direita**.
+
+A segunda é a lei do equilíbrio: se a menor ou a maior esfera ocupa o ápice, as outras duas acabam caindo para o mesmo lado. Somente quando a esfera de **valor intermediário** é erguida ao ápice, a menor repousa à sua esquerda e a maior à sua direita, equilibrando a constelação na menor altura possível.
+
+Você pousa as mãos no anel de controle para girar a constelação.
+
+[[◉ Girar a constelação e erguer a esfera de equilíbrio ao ápice-&gt;DESAFIO DA ÁRVORE]]
+
+[[◁ Recuar para a entrada do observatório-&gt;SALA DO EQUILÍBRIO]]</tw-passagedata><tw-passagedata pid="22" name="DESAFIO DA ÁRVORE" tags="" position="1030,750" size="100,100">As três esferas conectadas brilham em vermelho, inclinadas em três níveis para um mesmo lado. Acima do planetário, glifos esmeraldas flutuam no ar: **“Para que o céu não penda, coloque no ápice aquele que está entre o menor e o maior.”**
+
+Escolha qual das três esferas deve subir ao ponto mais alto da constelação para que as outras duas se distribuam simetricamente à esquerda e à direita.
+
+&lt;div id=&quot;puzzle-arvore-equilibrio&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;puzzles/arvore-equilibrio.js&quot;&gt;&lt;/script&gt;
+
+&lt;div id=&quot;chapbook-next&quot; style=&quot;display:none; margin-top:18px;&quot;&gt;
+
+[[◉ Receber a Runa da Balança Estelar do centro da constelação-&gt;RUNA DO EQUILÍBRIO]]
+
+&lt;/div&gt;
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="23" name="RUNA DO EQUILÍBRIO" tags="" position="1030,900" size="100,100">runaConstelacao: true
+--
+A constelação gira suavemente no ar: a esfera intermediária assume o ápice, enquanto a menor repousa à esquerda e a maior à direita na mesma altura. O tremor gravitacional cessa por completo, e do centro do triângulo estelar desce um cristal verde-esmeralda com o glifo `◉`: a **Runa da Balança Estelar**.
+
+Você acopla a runa ao traje, sentindo a gravidade artificial da nave estabilizar-se ao seu redor.
+
+A rampa do observatório se ilumina para conduzir você de volta ao salão hexagonal.
+
+[[⟡ Levar a Runa da Balança Estelar ao altar central-&gt;HUB]]</tw-passagedata><tw-passagedata pid="24" name="SALA DA ORDENAÇÃO" tags="" position="1250,450" size="100,100">O ar desta câmara é quente e vibrante. Diante de você, cinco cilindros de contenção de plasma — marcados nas bases de `⬟ I` a `⬟ V` — estão alinhados lado a lado sobre uma bancada metálica. Cada cilindro pulsa com um nível numérico de intensidade luminosa, mas estão embaralhados, provocando estalos e refluxos nos dutos de energia.
+
+Os condutores da bancada foram construídos em escada crescente da esquerda para a direita: sempre que um cilindro mais intenso fica posicionado antes de um cilindro mais fraco, a corrente sofre turbulência e trava a ignição.
+
+Você se aproxima da bancada para examinar o mecanismo de permutação dos cilindros.
+
+[[⬟ Comparar o brilho dos cilindros vizinhos na bancada-&gt;OBSERVAÇÃO ORDENAÇÃO]]
+
+[[✦ Identificar o cilindro de chama mais suave e o mais intenso-&gt;OBSERVAÇÃO ORDENAÇÃO]]
+
+[[⇌ Testar os trilhos magnéticos que trocam dois cilindros de lugar-&gt;OBSERVAÇÃO ORDENAÇÃO]]
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="25" name="OBSERVAÇÃO ORDENAÇÃO" tags="" position="1250,600" size="100,100">Ao tocar os trilhos magnéticos da bancada, você percebe que pode selecionar quaisquer dois cilindros para que deslizem e troquem de posição entre si.
+
+O segredo para acalmar a fornalha é organizar os cinco cilindros em uma subida contínua de brilho, de modo que o cilindro mais suave ocupe a primeira base (`⬟ I`) à esquerda e cada cilindro seguinte seja mais intenso que o anterior, até o mais radiante na última base (`⬟ V`) à direita.
+
+Você ativa os trilhos magnéticos para ordenar a chama dos cinco cilindros.
+
+[[⬟ Operar os trilhos magnéticos e alinhar os cilindros de plasma-&gt;DESAFIO DA ORDENAÇÃO]]
+
+[[◁ Recuar para a entrada da câmara de plasma-&gt;SALA DA ORDENAÇÃO]]</tw-passagedata><tw-passagedata pid="26" name="DESAFIO DA ORDENAÇÃO" tags="" position="1250,750" size="100,100">Os cinco cilindros de plasma vibram fora de sintonia sobre a bancada. Acima dos mostradores, caracteres dourados brilham no ar: **“Da centelha mais branda à chama mais alta, que nenhum astro maior anteceda o menor.”**
+
+Toque em dois cilindros por vez para permutar seus lugares até que os cinco níveis de energia cresçam continuamente da esquerda (`⬟ I`) para a direita (`⬟ V`).
+
+&lt;div id=&quot;puzzle-ordenacao-energia&quot;&gt;&lt;/div&gt;
+&lt;script src=&quot;puzzles/ordenacao-energia.js&quot;&gt;&lt;/script&gt;
+
+&lt;div id=&quot;chapbook-next&quot; style=&quot;display:none; margin-top:18px;&quot;&gt;
+
+[[⬟ Retirar a Runa da Chama Crescente do núcleo da bancada-&gt;RUNA DA ORDENAÇÃO]]
+
+&lt;/div&gt;
+
+[[◁ Retornar ao salão do altar hexagonal-&gt;HUB]]</tw-passagedata><tw-passagedata pid="27" name="RUNA DA ORDENAÇÃO" tags="" position="1250,900" size="100,100">runaAscensao: true
+--
+Com os cinco cilindros dispostos da chama mais suave à mais intensa, a turbulência desaparece e um feixe dourado contínuo percorre toda a bancada. Um compartimento se abre no centro do metal, revelando um cristal dourado com o glifo `⬟`: a **Runa da Chama Crescente**.
+
+Você recolhe o artefato enquanto o ronco sereno dos propulsores volta a ecoar pela estrutura da nave.
+
+O portal da câmara de plasma desliza, liberando o caminho de retorno ao salão principal.
+
+[[⟡ Levar a Runa da Chama Crescente ao altar central-&gt;HUB]]</tw-passagedata><tw-passagedata pid="28" name="DESFECHO" tags="" position="700,1150" size="100,100">Você encaixa as seis Runas Ancestrais — **▲ Correnteza**, **♫ Eco Profundo**, **⇌ Feixes Gêmeos**, **◈ Reflexo de Obsidiana**, **◉ Balança Estelar** e **⬟ Chama Crescente** — nas cavidades do altar hexagonal. Feixes multicoloridos sobem em espiral até a cúpula, despertando a consciência adormecida da grande nave.
+
+Um mapa estelar tridimensional envolve todo o salão: a embarcação fora construída por uma civilização antiga como uma arca de sabedoria, cujas portas só se abrem para viajantes capazes de compreender as leis de ordem, conexão, simetria e equilíbrio que sustentam seus sistemas.
+
+A grande comporta externa desliza suavemente, revelando o corredor iluminado de volta à sua nave e novas coordenadas através do cosmos. O santuário reconheceu sua mente — e seus caminhos entre as estrelas estão abertos.
+
+[[✦ Reiniciar a travessia pelo santuário estelar-&gt;Introdução]]</tw-passagedata></tw-storydata>
