@@ -14,8 +14,8 @@ Explorar a nave alienígena, compreender os mecanismos apresentados e resolver o
 
 Antes de executar o jogo, verifique os seguintes requisitos:
 
-- Windows, Linux 
-- Chrome, Firefox, entre outros
+- Sistemas: Windows, Linux 
+- Navegador: Chrome, Firefox, entre outros
   
 
 ## ⚙️ Como executar
