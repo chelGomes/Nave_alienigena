@@ -14,10 +14,9 @@ Explorar a nave alienígena, compreender os mecanismos apresentados e resolver o
 
 Antes de executar o jogo, verifique os seguintes requisitos:
 
-- [Inserir sistema operacional compatível.]
-- [Inserir linguagem ou tecnologia utilizada.]
-- [Inserir dependências necessárias.]
-- [Inserir navegador ou ambiente de execução, se aplicável.]
+- Windows, Linux 
+- Chrome, Firefox, entre outros
+  
 
 ## ⚙️ Como executar
 
@@ -28,21 +27,14 @@ Clone o repositório ou faça o download dos arquivos do projeto.
 ```bash
 git clone [URL_DO_REPOSITORIO]
 ```
+### 2. Instalar dependências
 
-### 2. Acessar a pasta
+1.Acesse o site oficial do Twine.
+2.Abra o Twine pelo navegador ou aplicativo instalado.
+3.Localize o projeto Nave Alienígena.
+4.Se o projeto ainda não estiver na biblioteca, utilize a opção de importar arquivo.
 
-```bash
-cd [NOME_DA_PASTA]
-```
-
-### 3. Instalar dependências
-
-[Inserir os comandos necessários para instalar as dependências do projeto.]
-
-### 4. Iniciar o jogo
-
-[Inserir o comando ou procedimento utilizado para iniciar o jogo.]
-
+### 3. Iniciar o jogo
 ## 🎮 Como jogar
 
 1. Inicie o jogo e leia a apresentação da história.
@@ -56,14 +48,14 @@ cd [NOME_DA_PASTA]
 
 O jogo tem como proposta trabalhar conceitos de Estrutura de Dados por meio de desafios interativos.
 
-[Pilha, filha, lista, arvores ]
+Pilha, filha, lista, arvores 
 
 ## 👥 Público-alvo
 
 Estudantes e pessoas interessadas em aprender conceitos introdutórios de Estrutura de Dados.
 
 ## 🛠️ Tecnologias utilizadas
-- [twinery]
+- Twine
 
 
 ## 📌 Status do projeto
@@ -72,8 +64,6 @@ Projeto desenvolvido como parte do Trabalho de Conclusão de Curso (TCC) do curs
 
 ## 👨‍💻 Autoria
 
-[Inserir nome dos autores e colaboradores.]
+Michel 
 
-## 📄 Licença
 
-[Informar a licença do projeto, caso exista.]
